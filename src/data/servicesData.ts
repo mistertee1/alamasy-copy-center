@@ -20,15 +20,15 @@ export const STORE_INFO = {
 
 export const PRICING_RATES = {
   // Fils per sheet
-  black_white: 15, // 15 فلس
+  black_white: 20, // 20 فلس
   color_standard: 70, // 70 فلس
   color_premium: 100, // 100 فلس للصور والتغطية الكاملة
 
   // Paper additions (fils per sheet)
   paper_a4_standard: 0,
   paper_a4_heavy: 25, // ورق مقوى 160-250 جم
-  paper_a3_standard: 50,
-  paper_a3_color: 150,
+  paper_a3_standard: 80, // إضافة ورق A3: مجموع الأسود على A3 = 20 + 80 = 100 فلس
+  paper_a3_color: 80, // إضافة ورق A3: مجموع الملون على A3 = 70 + 80 = 150 فلس
   paper_glossy: 60,
 
   // Binding flat cost per copy (in Fils)
@@ -260,10 +260,10 @@ export const SERVICES_LIST: ServiceItem[] = [
 ];
 
 export const FREQUENT_PRICING_TABLE = [
-  { item: 'طباعة أسود A4 (ورق 80 جم)', price: '15 فلس / ورقة', note: 'خصم خاص للكميات الكبيرة والأبحاث' },
+  { item: 'طباعة أسود A4 (ورق 80 جم)', price: '20 فلس / ورقة', note: 'خصم خاص للكميات الكبيرة والأبحاث' },
   { item: 'طباعة ملون A4 (ورق 80 جم)', price: '70 فلس / ورقة', note: 'ألوان ليزر واضحة ونصوص حادة' },
   { item: 'طباعة ملون فاخر A4 (تغطية كاملة)', price: '100 فلس / ورقة', note: 'مناسب للصور والشهادات' },
-  { item: 'طباعة أسود A3', price: '50 فلس / ورقة', note: 'مخططات وجداول كبيرة' },
+  { item: 'طباعة أسود A3', price: '100 فلس / ورقة', note: 'مخططات وجداول كبيرة' },
   { item: 'طباعة ملون A3', price: '150 فلس / ورقة', note: 'بوسترات ورسومات ملونة' },
   { item: 'تجليد حلزوني بلاستيك', price: '350 فلس / نسخة', note: 'مع غلاف أمامي شفاف وخلفي مقوى' },
   { item: 'تجليد سلك معدني أنيق', price: '500 فلس / نسخة', note: 'للمذكرات ومشاريع التخرج' },

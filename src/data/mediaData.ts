@@ -88,7 +88,7 @@ export const GALLERY_ITEMS: MediaItem[] = [
     src: digitalLaserImg,
     thumbnail: digitalLaserImg,
     description: 'أوراق فاخرة 80-300 جم، تجليد سلك معدني وحلزوني، وتغليف حراري واقٍ للشهادات والمستندات.',
-    badge: 'ابتداءً من 15 فلس',
+    badge: 'ابتداءً من 20 فلس',
     relatedServiceId: 'research-reports'
   },
   {

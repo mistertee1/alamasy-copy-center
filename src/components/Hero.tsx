@@ -212,14 +212,14 @@ export const Hero: React.FC<HeroProps> = ({ setActiveTab }) => {
                   <span>أسعار رمزية وفورية</span>
                 </h3>
                 <span className="bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-blue-100">
-                  تبدأ من 15 فلس
+                  تبدأ من 20 فلس
                 </span>
               </div>
 
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
                   <span className="block text-slate-500 text-[11px]">طباعة أسود A4</span>
-                  <strong className="text-sm font-black text-blue-600">15 فلس</strong>
+                  <strong className="text-sm font-black text-blue-600">20 فلس</strong>
                 </div>
                 <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
                   <span className="block text-slate-500 text-[11px]">طباعة ملون A4</span>

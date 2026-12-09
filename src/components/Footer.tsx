@@ -68,7 +68,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                   className="hover:text-blue-400 transition-colors flex items-center gap-1.5"
                 >
                   <span>رفع وطباعة مستند فوري</span>
-                  <span className="bg-blue-500/20 text-blue-300 text-[10px] px-2 py-0.5 rounded-full font-bold">15 فلس</span>
+                  <span className="bg-blue-500/20 text-blue-300 text-[10px] px-2 py-0.5 rounded-full font-bold">20 فلس</span>
                 </button>
               </li>
               <li>

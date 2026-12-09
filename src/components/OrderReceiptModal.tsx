@@ -114,7 +114,7 @@ export const OrderReceiptModal: React.FC<OrderReceiptModalProps> = ({
             <div className="flex justify-between">
               <span className="text-slate-500">نوع الطباعة:</span>
               <strong className="text-slate-900">
-                {config.colorMode === 'black_white' ? 'أسود (15 فلس)' : config.colorMode === 'color_standard' ? 'ملون (70 فلس)' : 'ملون فاخر (100 فلس)'}
+                {config.colorMode === 'black_white' ? 'أسود (20 فلس)' : config.colorMode === 'color_standard' ? 'ملون (70 فلس)' : 'ملون فاخر (100 فلس)'}
               </strong>
             </div>
 

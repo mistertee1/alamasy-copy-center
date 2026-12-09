@@ -191,15 +191,15 @@ export const QuickPrint: React.FC<QuickPrintProps> = ({ onShowReceipt }) => {
   // Dynamic Price Breakdown calculation
   const breakdown: PriceBreakdown = useMemo(() => {
     // 1. Base cost per page in fils
-    let basePrintFils = PRICING_RATES.black_white; // 15
+    let basePrintFils = PRICING_RATES.black_white; // 20
     if (colorMode === 'color_standard') basePrintFils = PRICING_RATES.color_standard; // 70
     if (colorMode === 'color_premium') basePrintFils = PRICING_RATES.color_premium; // 100
 
     // Paper addition in fils
     let paperFils = 0;
     if (paperSize === 'a4_heavy') paperFils = PRICING_RATES.paper_a4_heavy; // 25
-    if (paperSize === 'a3_standard') paperFils = PRICING_RATES.paper_a3_standard; // 50
-    if (paperSize === 'a3_color') paperFils = PRICING_RATES.paper_a3_color; // 150
+    if (paperSize === 'a3_standard') paperFils = PRICING_RATES.paper_a3_standard; // 80
+    if (paperSize === 'a3_color') paperFils = PRICING_RATES.paper_a3_color; // 80
     if (paperSize === 'glossy') paperFils = PRICING_RATES.paper_glossy; // 60
 
     const totalPerSheetFils = basePrintFils + paperFils;
@@ -565,7 +565,7 @@ export const QuickPrint: React.FC<QuickPrintProps> = ({ onShowReceipt }) => {
                       <div>
                         <span className="block text-sm font-bold">طباعة أسود</span>
                         <span className={`text-xs ${colorMode === 'black_white' ? 'text-amber-300' : 'text-slate-500'}`}>
-                          15 فلس / ورقة
+                          20 فلس / ورقة
                         </span>
                       </div>
                       <div className={`w-5 h-5 rounded-full flex items-center justify-center border ${
@@ -707,7 +707,7 @@ export const QuickPrint: React.FC<QuickPrintProps> = ({ onShowReceipt }) => {
                       }`}
                     >
                       <span className="block font-bold">A3 أسود</span>
-                      <span className="text-[10px] opacity-80">50 فلس / ورقة</span>
+                      <span className="text-[10px] opacity-80">100 فلس / ورقة</span>
                     </button>
 
                     <button
@@ -877,7 +877,7 @@ export const QuickPrint: React.FC<QuickPrintProps> = ({ onShowReceipt }) => {
                   <div className="flex justify-between text-slate-300">
                     <span>نوع الطباعة:</span>
                     <span className="font-bold text-blue-400">
-                      {colorMode === 'black_white' ? 'أسود (15 فلس)' : colorMode === 'color_standard' ? 'ملون (70 فلس)' : 'ملون فاخر (100 فلس)'}
+                      {colorMode === 'black_white' ? 'أسود (20 فلس)' : colorMode === 'color_standard' ? 'ملون (70 فلس)' : 'ملون فاخر (100 فلس)'}
                     </span>
                   </div>
 

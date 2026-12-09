@@ -4,7 +4,7 @@ import { STORE_INFO } from '../data/servicesData';
 export function getRawPriceBreakdownText(config: PrintOrderConfig, breakdown: PriceBreakdown): string {
   const colorText =
     config.colorMode === 'black_white'
-      ? 'أسود (15 فلس/ورقة)'
+      ? 'أسود (20 فلس/ورقة)'
       : config.colorMode === 'color_standard'
       ? 'ملون عادي (70 فلس/ورقة)'
       : 'ملون فاخر/صور (100 فلس/ورقة)';
