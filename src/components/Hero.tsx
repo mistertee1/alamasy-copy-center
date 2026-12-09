@@ -27,6 +27,7 @@ import { ActiveTab } from '../types';
 import { STORE_INFO } from '../data/servicesData';
 import { MEDIA_ASSETS, GALLERY_ITEMS } from '../data/mediaData';
 import { PrintPrepGuideTooltip } from './PrintPrepGuideTooltip';
+import { Reveal } from './Reveal';
 
 interface HeroProps {
   setActiveTab: (tab: ActiveTab) => void;
@@ -40,6 +41,7 @@ export const Hero: React.FC<HeroProps> = ({ setActiveTab }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Bento Grid Main Layout */}
+        <Reveal immediate>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
           
           {/* Bento Tile 1: Primary Hero Intro (8 cols) */}
@@ -158,9 +160,11 @@ export const Hero: React.FC<HeroProps> = ({ setActiveTab }) => {
           <div className="md:col-span-4 flex flex-col gap-5">
             
             {/* Bento Tile 2: Interactive Video / Photo Showcase Tile */}
-            <div 
+            <button
+              type="button"
               onClick={() => setActiveTab('media-gallery')}
-              className="bg-slate-900 rounded-[2rem] overflow-hidden border border-slate-800 text-white flex flex-col justify-between shadow-sm relative group cursor-pointer hover:border-blue-400 transition-all aspect-[4/3] md:aspect-auto flex-1 min-h-[200px]"
+              aria-label="شاهد فيديوهات ومعرض أعمال المكتبة"
+              className="bg-slate-900 rounded-[2rem] overflow-hidden border border-slate-800 text-white flex flex-col justify-between shadow-sm relative group cursor-pointer hover:border-blue-400 transition-all aspect-[4/3] md:aspect-auto flex-1 min-h-[200px] w-full text-right"
             >
               {/* Background preview image */}
               <img 
@@ -198,7 +202,7 @@ export const Hero: React.FC<HeroProps> = ({ setActiveTab }) => {
                   فيديوهات تشغيلية لدقة وسرعة الإنجاز بفرع الجمعية
                 </p>
               </div>
-            </div>
+            </button>
 
             {/* Bento Tile 3: Pricing summary card */}
             <section className="bg-white rounded-[2rem] p-5 text-slate-900 flex flex-col justify-between shadow-sm border border-slate-200">
@@ -239,16 +243,17 @@ export const Hero: React.FC<HeroProps> = ({ setActiveTab }) => {
           {/* Bottom Bento Row: 4 Specialized Visual Tiles with Generated Images */}
           
           {/* Tile 4: Student Services with Photo */}
-          <div 
+          <button
+            type="button"
             onClick={() => setActiveTab('services')}
-            className="md:col-span-3 bg-white rounded-[2rem] border border-slate-200 overflow-hidden hover:border-blue-300 transition-all shadow-sm hover:shadow-md cursor-pointer group flex flex-col justify-between"
+            className="md:col-span-3 bg-white rounded-[2rem] border border-slate-200 overflow-hidden hover:border-blue-300 transition-all shadow-sm hover:shadow-md cursor-pointer group flex flex-col justify-between text-right w-full"
           >
             <div className="h-28 overflow-hidden relative bg-slate-100">
               <img 
                 src={MEDIA_ASSETS.digitalLaser} 
                 alt="خدمات طلابية وأبحاث"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
               />
               <div className="absolute top-2.5 right-2.5 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">
                 خدمات طلابية
@@ -269,19 +274,20 @@ export const Hero: React.FC<HeroProps> = ({ setActiveTab }) => {
                 استعراض الخدمات ←
               </span>
             </div>
-          </div>
+          </button>
 
           {/* Tile 5: Commercial Print & Banners with Photo */}
-          <div 
+          <button
+            type="button"
             onClick={() => setActiveTab('services')}
-            className="md:col-span-3 bg-white rounded-[2rem] border border-slate-200 overflow-hidden hover:border-amber-300 transition-all shadow-sm hover:shadow-md cursor-pointer group flex flex-col justify-between"
+            className="md:col-span-3 bg-white rounded-[2rem] border border-slate-200 overflow-hidden hover:border-amber-300 transition-all shadow-sm hover:shadow-md cursor-pointer group flex flex-col justify-between text-right w-full"
           >
             <div className="h-28 overflow-hidden relative bg-slate-100">
               <img 
                 src={MEDIA_ASSETS.bannersAndStickers} 
                 alt="بنرات ومطبوعات تجارية"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
               />
               <div className="absolute top-2.5 right-2.5 bg-amber-500 text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">
                 دعاية وإعلان
@@ -302,19 +308,20 @@ export const Hero: React.FC<HeroProps> = ({ setActiveTab }) => {
                 استعراض الخدمات ←
               </span>
             </div>
-          </div>
+          </button>
 
           {/* Tile 6: Gifts & Trophies with Photo */}
-          <div 
+          <button
+            type="button"
             onClick={() => setActiveTab('services')}
-            className="md:col-span-3 bg-white rounded-[2rem] border border-slate-200 overflow-hidden hover:border-pink-300 transition-all shadow-sm hover:shadow-md cursor-pointer group flex flex-col justify-between"
+            className="md:col-span-3 bg-white rounded-[2rem] border border-slate-200 overflow-hidden hover:border-pink-300 transition-all shadow-sm hover:shadow-md cursor-pointer group flex flex-col justify-between text-right w-full"
           >
             <div className="h-28 overflow-hidden relative bg-slate-100">
               <img 
                 src={MEDIA_ASSETS.giftsAndTrophies} 
                 alt="دروع وهدايا تذكارية"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
               />
               <div className="absolute top-2.5 right-2.5 bg-pink-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">
                 هدايا وتكريم
@@ -335,12 +342,13 @@ export const Hero: React.FC<HeroProps> = ({ setActiveTab }) => {
                 استعراض الخدمات ←
               </span>
             </div>
-          </div>
+          </button>
 
           {/* Tile 7: Working Hours & Location Tile with Photo */}
-          <div 
+          <button
+            type="button"
             onClick={() => setActiveTab('contact')}
-            className="md:col-span-3 bg-gradient-to-br from-indigo-900 to-slate-900 rounded-[2rem] p-5 text-white flex flex-col justify-between shadow-sm cursor-pointer hover:shadow-md transition-all group"
+            className="md:col-span-3 bg-gradient-to-br from-indigo-900 to-slate-900 rounded-[2rem] p-5 text-white flex flex-col justify-between shadow-sm cursor-pointer hover:shadow-md transition-all group text-right w-full"
           >
             <div>
               <div className="flex items-center gap-2 mb-3">
@@ -363,9 +371,10 @@ export const Hero: React.FC<HeroProps> = ({ setActiveTab }) => {
               <span>خريطة الوصول والاتصال</span>
               <span>←</span>
             </div>
-          </div>
+          </button>
 
         </div>
+        </Reveal>
 
       </div>
     </div>

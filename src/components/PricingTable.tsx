@@ -2,6 +2,7 @@ import React from 'react';
 import { Tag, Check, Sparkles, HelpCircle, FileUp, MessageCircle } from 'lucide-react';
 import { FREQUENT_PRICING_TABLE, STORE_INFO } from '../data/servicesData';
 import { ActiveTab } from '../types';
+import { Reveal } from './Reveal';
 
 interface PricingTableProps {
   setActiveTab: (tab: ActiveTab) => void;
@@ -27,6 +28,7 @@ export const PricingTable: React.FC<PricingTableProps> = ({ setActiveTab }) => {
         </div>
 
         {/* Pricing Cards Comparison Highlights (Bento Grid) */}
+        <Reveal>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
           
           {/* Card 1: Black & White */}
@@ -138,8 +140,10 @@ export const PricingTable: React.FC<PricingTableProps> = ({ setActiveTab }) => {
           </div>
 
         </div>
+        </Reveal>
 
         {/* Detailed Tariff Table */}
+        <Reveal>
         <div className="bg-white rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden mb-8">
           <div className="p-5 sm:p-6 bg-[#0F172A] text-white flex items-center justify-between">
             <h3 className="text-sm sm:text-base font-bold flex items-center gap-2">
@@ -170,8 +174,10 @@ export const PricingTable: React.FC<PricingTableProps> = ({ setActiveTab }) => {
             </table>
           </div>
         </div>
+        </Reveal>
 
         {/* Bottom Fast WhatsApp Inquire */}
+        <Reveal>
         <div className="bg-white border border-slate-200 rounded-[2rem] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center shrink-0">
@@ -191,6 +197,7 @@ export const PricingTable: React.FC<PricingTableProps> = ({ setActiveTab }) => {
             تواصل عبر الواتساب (97445151)
           </a>
         </div>
+        </Reveal>
 
       </div>
     </section>

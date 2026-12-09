@@ -13,6 +13,7 @@ import {
   Building, 
   Compass
 } from 'lucide-react';
+import { Reveal } from './Reveal';
 import { STORE_INFO, FAQ_ITEMS } from '../data/servicesData';
 import { checkStoreOpenStatus, createGeneralWhatsAppUrl } from '../utils/whatsapp';
 
@@ -66,6 +67,7 @@ export const ContactLocation: React.FC = () => {
           </p>
         </div>
 
+        <Reveal>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16">
           
           {/* Left Column: Location, Hours, and Map (7 cols on lg) */}
@@ -284,6 +286,7 @@ export const ContactLocation: React.FC = () => {
           </div>
 
         </div>
+        </Reveal>
 
         {/* FAQ Section */}
         <div className="max-w-4xl mx-auto pt-8 border-t border-slate-200">

@@ -1,11 +1,19 @@
 @import "tailwindcss";
 
 @theme {
+  /* Brand typography (tokens v1.1): Cairo first, so Tailwind's font-sans
+     utility uses the Arabic webfont instead of the default system stack */
+  --font-sans: 'Cairo', 'Tajawal', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
   --color-blue-600: #1D4ED8;
   --color-blue-700: #1E40AF;
   --color-blue-500: #2563EB;
   --color-blue-50: #EFF6FF;
   --color-slate-900: #0F172A;
+
+  /* Soft, consistent elevation scale */
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05), 0 4px 16px -4px rgb(15 23 42 / 0.08);
+  --shadow-lift: 0 4px 8px rgb(15 23 42 / 0.06), 0 12px 32px -8px rgb(15 23 42 / 0.16);
 }
 
 :root {
@@ -19,8 +27,15 @@
 
 @layer base {
   body {
-    font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
     line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Anchored sections clear the sticky header when scrolled into view */
+  section[id] {
+    scroll-margin-top: 9.5rem;
   }
 }
 
@@ -44,6 +59,7 @@
 /* Custom smooth scroll and scrollbar */
 html {
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
 }
 
 ::-webkit-scrollbar {

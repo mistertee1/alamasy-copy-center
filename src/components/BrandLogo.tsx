@@ -9,7 +9,7 @@ interface BrandLogoProps {
 export function BrandLogo({ inverse = false, className = '' }: BrandLogoProps) {
   return (
     <span className={`inline-flex items-center ${className}`} aria-label="مكتبة الأماسي">
-      <span className="relative block h-[94px] w-[190px] shrink-0 overflow-hidden rounded-lg bg-[#0F172A] sm:h-[106px] sm:w-[208px]">
+      <span className="relative block h-[62px] w-[136px] shrink-0 overflow-hidden rounded-lg bg-[#0F172A] sm:h-[106px] sm:w-[208px]">
         <img
           src="/alamasy-approved-logo.png"
           alt="مكتبة الأماسي — الشعار المعتمد بكتاب مفتوح"
