@@ -16,10 +16,10 @@ export const FloatingWhatsApp: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="تواصل عبر الواتساب"
-        className="relative flex items-center justify-center w-14 h-14 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white rounded-full shadow-2xl shadow-emerald-500/40 hover:shadow-emerald-500/60 transition-all duration-300"
+        className="relative flex items-center justify-center w-14 h-14 bg-[#25D366] hover:bg-[#20bd5a] active:scale-95 text-white rounded-full shadow-2xl shadow-emerald-500/40 hover:shadow-emerald-500/60 transition-all duration-300"
       >
         {/* Pulsing ring */}
-        <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-30" />
+        <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-30" />
         
         <MessageCircle className="w-7 h-7 text-white fill-current relative z-10" />
         

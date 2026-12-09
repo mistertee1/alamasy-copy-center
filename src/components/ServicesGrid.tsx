@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
   GraduationCap, 
   FileText, 
@@ -27,6 +27,7 @@ import {
 import { ServiceItem, ServiceCategory } from '../types';
 import { SERVICES_LIST, STORE_INFO } from '../data/servicesData';
 import { createServiceInquiryWhatsAppUrl } from '../utils/whatsapp';
+import { Reveal } from './Reveal';
 
 interface ServicesGridProps {
   onQuickPrintClick?: () => void;
@@ -80,6 +81,20 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onQuickPrintClick })
     { id: 'commercial-print', label: '📣 المطبوعات والدعاية' },
     { id: 'events-gifts', label: '🎉 المناسبات والهدايا' },
   ];
+
+  useEffect(() => {
+    if (!activeModalService) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveModalService(null);
+    };
+    document.addEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [activeModalService]);
 
   const handleSendCustomInquiry = (service: ServiceItem) => {
     const url = createServiceInquiryWhatsAppUrl(service, customInquiryNote);
@@ -161,10 +176,10 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onQuickPrintClick })
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredServices.map((service) => (
+            {filteredServices.map((service, idx) => (
+              <Reveal key={service.id} delay={(idx % 3) * 0.08} className="h-full">
               <div
-                key={service.id}
-                className="bg-white hover:border-blue-400 border border-slate-200 rounded-[2rem] p-7 transition-all duration-200 hover:shadow-md flex flex-col justify-between group shadow-sm"
+                className="bg-white hover:border-blue-400 border border-slate-200 rounded-[2rem] p-7 transition-all duration-200 hover:shadow-md flex flex-col justify-between group shadow-sm h-full"
               >
                 <div>
                   
@@ -228,6 +243,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onQuickPrintClick })
                 </div>
 
               </div>
+              </Reveal>
             ))}
           </div>
         )}
@@ -236,12 +252,13 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onQuickPrintClick })
 
       {/* Detail & Custom Inquiry Modal */}
       {activeModalService && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-in fade-in" role="dialog" aria-modal="true" aria-label={activeModalService.title}>
           <div className="bg-white rounded-[2rem] max-w-lg w-full p-7 shadow-2xl border border-slate-200 relative animate-in zoom-in-95">
             
             {/* Close Button */}
             <button
               onClick={() => setActiveModalService(null)}
+              aria-label="إغلاق التفاصيل"
               className="absolute top-5 left-5 p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full transition"
             >
               <X className="w-5 h-5" />
