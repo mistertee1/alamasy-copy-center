@@ -33,10 +33,10 @@ export const GALLERY_ITEMS: MediaItem[] = [
     title: 'مكائن الطباعة الرقمية والإنتاج السريع',
     category: 'printing',
     categoryLabel: 'طباعة رقمية ليزر',
-    src: 'https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-laser-cutting-machine-cutting-paper-42203-large.mp4',
+    src: 'https://videos.pexels.com/video-files/29906414/12837349_2560_1440_24fps.mp4',
     thumbnail: digitalLaserImg,
     description: 'مقطع توضيحي من مصدر خارجي لعمليات تجهيز المواد؛ لا يوثق معدات أو إنتاج فرع الاماسي.',
-    duration: '0:35',
+    duration: '0:43',
     badge: 'مثال توضيحي',
     relatedServiceId: 'research-reports'
   },
@@ -46,25 +46,25 @@ export const GALLERY_ITEMS: MediaItem[] = [
     title: 'قص وحفر الليزر على الأكريليك والخشب',
     category: 'laser',
     categoryLabel: 'قص وحفر ليزر',
-    src: 'https://assets.mixkit.co/videos/preview/mixkit-top-view-of-a-laser-cutting-machine-working-on-wood-42205-large.mp4',
+    src: 'https://videos.pexels.com/video-files/34240702/14511077_1920_1080_30fps.mp4',
     thumbnail: giftsAwardsImg,
     description: 'تفصيل وقص دقيق للدروع التذكارية، لوحات المكاتب، استاندات الأكريليك، وتوزيعات المناسبات بالليزر.',
-    duration: '0:42',
+    duration: '0:17',
     badge: 'مثال توضيحي',
     relatedServiceId: 'acrylic-laser-cut'
   },
   {
     id: 'vid-craft-sublimation',
     type: 'video',
-    title: 'طباعة السبلميشن الحراري على الأكواب والهدايا',
-    category: 'gifts',
-    categoryLabel: 'هدايا ومناسبات',
-    src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-    thumbnail: giftsAwardsImg,
-    description: 'عملية الكبس الحراري لطباعة الصور والشعارات على الأكواب السيراميك والمخدات والتيشرتات بألوان زاهية ومقاومة للغسيل.',
-    duration: '0:28',
+    title: 'طباعة البوسترات والبنرات كبيرة الحجم',
+    category: 'printing',
+    categoryLabel: 'طباعة كبيرة الحجم',
+    src: 'https://videos.pexels.com/video-files/36602523/15518920_1920_1080_59fps.mp4',
+    thumbnail: bannersStickersImg,
+    description: 'طباعة رقمية عريضة للبوسترات والبنرات واللوحات الإعلانية بألوان زاهية ودقة عالية على خامات متعددة.',
+    duration: '0:10',
     badge: 'مثال توضيحي',
-    relatedServiceId: 'mugs-tshirts'
+    relatedServiceId: 'rollup-banners'
   },
 
   // 2. High-res Photo Gallery
